@@ -13,7 +13,7 @@ uint32_t utf8ToUnicode(const std::string& str) {
     }
     const unsigned char* ptr = reinterpret_cast<const unsigned char*>(str.c_str());
     const unsigned char* end = ptr + str.length();
-    unsigned char c = ptr;
+    unsigned char c = static_cast<unsigned char>(*ptr);
     uint32_t codepoint = 0;
     int bytes_needed = 0;
     if (c < 0x80) { 
@@ -84,7 +84,7 @@ private:
             if (code[idx] == 'L') offset -= 1;
             else if (code[idx] == 'R') offset += 1;
             else if (code[idx] == 'p') {
-                return std::makepair(ptr, idx - start_idx);
+                return std::make_pair(ptr, idx - start_idx);
             }
             idx++;
         }
